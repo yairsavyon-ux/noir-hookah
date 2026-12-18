@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR HOOKAH | נרגילה ניידת שחורה - מהדורת פרימיום</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { heebo: ['Heebo', 'sans-serif'] },
+                    colors: {
+                        obsidian: '#0f0f11',
+                        surface: '#18181b',
+                        surfaceLight: '#222226',
+                        gold: '#d4af37',
+                        goldMuted: 'rgba(212, 175, 55, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Heebo', sans-serif; background-color: #0f0f11; color: #ffffff; scroll-behavior: smooth; }
+        .gold-gradient { background: linear-gradient(135deg, #e5c158 0%, #d4af37 50%, #aa8a2e 100%); }
+        .gold-text-gradient { background: linear-gradient(135deg, #f3dca2 0%, #d4af37 60%, #b08d28 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-card { background: rgba(24, 24, 27, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .stock-bar-fill { background: linear-gradient(90deg, #b08d28, #e5c158); box-shadow: 0 0 12px rgba(212, 175, 55, 0.4); }
+    </style>
+</head>
+<body class="bg-obsidian text-white antialiased pb-24 md:pb-0">
+    <div class="bg-gold text-obsidian text-center py-2.5 px-4 text-xs sm:text-sm font-bold tracking-wide">
+        <span>מלאי מוגבל! משלוח מהיר לכל הארץ | זמין בצבע שחור בלבד</span>
+    </div>
+
+    <header class="sticky top-0 z-40 glass-card border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-surfaceLight border border-gold/40 flex items-center justify-center shadow-lg">
+                    <span class="w-3 h-3 rounded-full bg-gold"></span>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="text-lg sm:text-xl font-black tracking-wider text-white">NOIR <span class="text-gold">HOOKAH</span></span>
+                    <span class="text-[10px] text-zinc-400 font-medium tracking-widest">שחור פחם · מהדורת פרימיום</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+                <a href="#features" class="hover:text-gold transition-colors">יתרונות</a>
+                <a href="#whats-in-box" class="hover:text-gold transition-colors">מפרט ערכה</a>
+                <a href="#assemble" class="hover:text-gold transition-colors">הוראות הרכבה</a>
+                <a href="#order" onclick="openOrderModal(); return false;" class="hover:text-gold transition-colors">הזמנה</a>
+            </nav>
+
+            <button onclick="openOrderModal()" class="gold-gradient text-obsidian font-extrabold text-xs sm:text-sm px-4 sm:px-6 py-2.5 rounded-xl shadow-lg shadow-gold/20 cursor-pointer">
+                להזמנה ב-₪109.99
+            </button>
+        </div>
+    </header>
+
+    <section id="hero" class="relative overflow-hidden py-8 sm:py-14 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="relative bg-surface border border-white/10 rounded-3xl aspect-square flex flex-col items-center justify-center overflow-hidden shadow-2xl">
+                        <div class="absolute top-4 right-4 flex items-center gap-2 z-20">
+                            <span class="bg-gold text-obsidian text-xs font-black px-3 py-1 rounded-full">חסכון של 39%</span>
+                            <span class="bg-black/70 border border-white/10 text-zinc-200 text-xs font-semibold px-3 py-1 rounded-full">שחור מאט</span>
+                        </div>
+                        <img id="mainProductImg" src="main.jpg" alt="נרגילה ניידת שחורה - מבט ראשי" class="w-full h-full object-cover">
+                        <div class="absolute bottom-4 inset-x-4 flex items-center justify-between text-xs text-zinc-400 bg-black/75 px-4 py-2 rounded-xl border border-white/10 z-20">
+                            <span id="galleryCaption" class="font-medium text-zinc-200">מבט ראשי · נרגילה ניידת שחורה</span>
+                            <span class="text-gold/90 font-semibold">מהדורת פרימיום</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3">
+                        <button type="button" onclick="selectImage(0, 'מבט ראשי · נרגילה ניידת שחורה')" class="thumb-btn bg-surface border-2 border-gold rounded-2xl p-1.5 flex flex-col items-center gap-1.5 cursor-pointer overflow-hidden">
+                            <img src="main.jpg" alt="מבט ראשי" class="w-full h-14 object-cover rounded-xl bg-surfaceLight">
+                            <span class="text-[11px] font-semibold text-white pb-1">מבט ראשי</span>
+                        </button>
+                        <button type="button" onclick="selectImage(1, 'מכסה מגן עליון עם רשת חלת דבש')" class="thumb-btn bg-surface border border-white/10 rounded-2xl p-1.5 flex flex-col items-center gap-1.5 cursor-pointer overflow-hidden">
+                            <img src="mesh.jpg" alt="רשת חלת דבש" class="w-full h-14 object-cover rounded-xl bg-surfaceLight">
+                            <span class="text-[11px] font-semibold text-zinc-300 pb-1">רשת חלת דבש</span>
+                        </button>
+                        <button type="button" onclick="selectImage(2, 'כל חלקי הערכה (במלאי בשחור בלבד)')" class="thumb-btn bg-surface border border-white/10 rounded-2xl p-1.5 flex flex-col items-center gap-1.5 cursor-pointer overflow-hidden">
+                            <img src="kit.jpg" alt="תכולת הערכה" class="w-full h-14 object-cover rounded-xl bg-surfaceLight">
+                            <span class="text-[11px] font-semibold text-zinc-300 pb-1">תכולת הערכה</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-goldMuted border border-gold/30 text-gold text-xs font-bold">
+                        <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                        מהדורה בלעדית · מלאי אחרון בישראל
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight">
+                        נרגילה ניידת שחורה.
+                        <span class="block gold-text-gradient mt-1">עיצוב יוקרתי בכל מקום.</span>
+                    </h1>
+                    <p class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-xl">
+                        קומפקטית, עמידה ונעימה למגע. כולל כיסוי מגן חכם עם רשת חלת דבש, צינור סיליקון ומיכל מים מעושן.
+                    </p>
+                    <div class="bg-surface border border-white/10 rounded-2xl p-5 sm:p-6 space-y-4">
+                        <div class="flex flex-wrap items-baseline gap-3 sm:gap-4">
+                            <span class="text-4xl sm:text-5xl font-black text-white">₪109.99</span>
+                            <span class="text-xl text-zinc-500 line-through font-medium">₪179.90</span>
+                            <span class="bg-gold/20 text-gold border border-gold/40 text-xs font-extrabold px-3 py-1 rounded-full">חסכון של 39%</span>
+                        </div>
+                        <div class="space-y-2 pt-1">
+                            <div class="flex items-center justify-between text-xs sm:text-sm">
+                                <span class="font-bold text-gold">נשארו רק 7 יחידות אחרונות במלאי!</span>
+                                <span class="text-zinc-400">ביקוש גבוה</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-surfaceLight rounded-full overflow-hidden">
+                                <div class="stock-bar-fill h-full w-[18%] rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                        <div class="flex items-center justify-between sm:justify-center bg-surface border border-white/15 rounded-2xl px-3 h-14 sm:w-36 shrink-0">
+                            <button type="button" onclick="changeQty(-1)" class="w-9 h-9 rounded-xl bg-surfaceLight text-white font-bold text-xl cursor-pointer">−</button>
+                            <span id="heroQty" class="font-extrabold text-lg w-8 text-center">1</span>
+                            <button type="button" onclick="changeQty(1)" class="w-9 h-9 rounded-xl bg-surfaceLight text-white font-bold text-xl cursor-pointer">+</button>
+                        </div>
+                        <button type="button" onclick="openOrderModal()" class="flex-1 gold-gradient text-obsidian font-black text-base sm:text-lg h-14 rounded-2xl shadow-xl shadow-gold/25 cursor-pointer">
+                            <span>הזמן עכשיו ב-</span>
+                            <span id="heroTotalBtn">₪109.99</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-16 border-t border-white/5 bg-black/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-surface border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-extrabold text-white mb-2">קומפקטית וניידת</h3>
+                <p class="text-zinc-400 text-sm">מתאימה לטיולים, מרפסת ולרכב.</p>
+            </div>
+            <div class="bg-surface border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-extrabold text-white mb-2">רשת חלת דבש מובנית</h3>
+                <p class="text-zinc-400 text-sm">כיסוי מגן עליון להגנה מרוח ולשמירת חום.</p>
+            </div>
+            <div class="bg-surface border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-extrabold text-white mb-2">הכל נכנס בפנים</h3>
+                <p class="text-zinc-400 text-sm">אחסון חכם של כל החלקים בתוך הגוף.</p>
+            </div>
+            <div class="bg-surface border border-white/10 rounded-3xl p-6">
+                <h3 class="text-lg font-extrabold text-white mb-2">נעימה למגע וקלה לניקוי</h3>
+                <p class="text-zinc-400 text-sm">ציפוי שחור מאט ופירוק מהיר לשטיפה.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="whats-in-box" class="py-16 border-t border-white/5">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 bg-surface border border-white/10 rounded-3xl p-6 sm:p-10">
+            <h2 class="text-2xl sm:text-3xl font-black text-center mb-8">מה מקבלים בערכה?</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm font-bold">
+                <div class="bg-surfaceLight rounded-2xl p-4">✓ גוף נרגילה שחור מאט</div>
+                <div class="bg-surfaceLight rounded-2xl p-4">✓ מיכל מים שקוף-מעושן</div>
+                <div class="bg-surfaceLight rounded-2xl p-4">✓ מכסה מגן עליון עם רשת חלת דבש</div>
+                <div class="bg-surfaceLight rounded-2xl p-4">✓ צינור סיליקון שחור + פייה + מלקחיים</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="assemble" class="py-16 border-t border-white/5 bg-black/20 text-center">
+        <h2 class="text-2xl sm:text-3xl font-black mb-6">מוכן להזמנה?</h2>
+        <button type="button" onclick="openOrderModal()" class="gold-gradient text-obsidian font-black text-lg px-10 py-4 rounded-2xl cursor-pointer">
+            הזמן עכשיו ב-₪109.99
+        </button>
+    </section>
+
+    <footer class="border-t border-white/10 bg-obsidian py-8 text-center text-sm text-zinc-500">
+        © 2026 NOIR HOOKAH | זמין בצבע שחור בלבד
+    </footer>
+
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-card border-t border-gold/30 px-4 py-3 flex items-center justify-between">
+        <div>
+            <span class="text-[11px] text-zinc-400 block">מחיר מיוחד</span>
+            <span class="text-2xl font-black text-white">₪109.99</span>
+        </div>
+        <button type="button" onclick="openOrderModal()" class="gold-gradient text-obsidian font-black text-sm px-6 py-3 rounded-xl cursor-pointer">
+            הזמן עכשיו
+        </button>
+    </div>
+
+    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-surface border border-white/15 rounded-3xl w-full max-w-md p-6 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+            <button type="button" onclick="closeOrderModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-surfaceLight text-zinc-400 hover:text-white cursor-pointer">✕</button>
+            <h3 class="text-2xl font-black text-white mb-1">השלמת הזמנה</h3>
+            <p class="text-xs text-zinc-400 mb-4">הפרטים יישלחו למייל ההזמנות ואז תועבר לתשלום.</p>
+
+            <form id="orderForm" action="https://formspree.io/f/mvkrbken" method="POST" class="space-y-4">
+                <input type="hidden" name="product" value="נרגילה ניידת שחורה - שחור מאט">
+                <input type="hidden" id="formQty" name="quantity" value="1">
+                <input type="hidden" id="formTotal" name="total_ils" value="₪109.99">
+
+                <div>
+                    <label class="block text-xs font-bold text-zinc-300 mb-1.5">שם מלא</label>
+                    <input id="custName" name="name" type="text" required placeholder="שם מלא" class="w-full bg-surfaceLight border border-white/10 rounded-xl px-4 py-3 text-sm text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-zinc-300 mb-1.5">מספר טלפון</label>
+                    <input id="custPhone" name="phone" type="tel" required placeholder="050-0000000" class="w-full bg-surfaceLight border border-white/10 rounded-xl px-4 py-3 text-sm text-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-zinc-300 mb-1.5">עיר וכתובת למשלוח</label>
+                    <input id="custAddress" name="address" type="text" required placeholder="רחוב, מספר בית, עיר" class="w-full bg-surfaceLight border border-white/10 rounded-xl px-4 py-3 text-sm text-white">
+                </div>
+
+                <div class="bg-surfaceLight border border-white/10 rounded-2xl p-4 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="changeQty(-1)" class="w-8 h-8 rounded-lg bg-zinc-700 text-white font-bold cursor-pointer">−</button>
+                        <span id="modalQty" class="font-black text-lg w-6 text-center">1</span>
+                        <button type="button" onclick="changeQty(1)" class="w-8 h-8 rounded-lg bg-zinc-700 text-white font-bold cursor-pointer">+</button>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-xs text-zinc-400 block">סה"כ</span>
+                        <span id="modalTotal" class="text-2xl font-black text-gold">₪109.99</span>
+                    </div>
+                </div>
+
+                <div id="formError" class="hidden text-xs font-bold text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3 py-2">
+                    אנא מלא שם, טלפון וכתובת כדי להמשיך.
+                </div>
+
+                <div id="paymentStep" class="hidden space-y-2.5 pt-1">
+                    <div class="text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3 font-semibold">
+                        הפרטים נשלחו! השלם תשלום באחת האפשרויות:
+                    </div>
+                    <a id="bitLink" href="https://www.bitpay.co.il/app/share-info?i=_GQkTUZO&j=true" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-[#007AFF] text-white font-black text-sm py-3.5 rounded-xl">
+                        תשלום בביט (Bit)
+                    </a>
+                    <a id="payBoxLink" href="#" target="_blank" rel="noopener noreferrer" onclick="if(this.href.endsWith('#')) { alert('הדבק קישור פייבוקס בקוד לפני העלאה'); return false; }" class="block text-center w-full bg-[#00D2A0] text-obsidian font-black text-sm py-3.5 rounded-xl">
+                        תשלום בפייבוקס (PayBox)
+                    </a>
+                </div>
+
+                <button id="submitOrderBtn" type="submit" class="w-full gold-gradient text-obsidian font-black text-sm py-3.5 rounded-xl cursor-pointer">
+                    שלח פרטים והמשך לתשלום
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const UNIT_PRICE = 109.99;
+        const gallerySources = ['main.jpg', 'mesh.jpg', 'kit.jpg'];
+        let currentQty = 1;
+
+        function formatPrice(v) { return '₪' + v.toFixed(2); }
+
+        function updateTotals() {
+            const total = formatPrice(currentQty * UNIT_PRICE);
+            document.getElementById('heroQty').textContent = currentQty;
+            document.getElementById('heroTotalBtn').textContent = total;
+            document.getElementById('modalQty').textContent = currentQty;
+            document.getElementById('modalTotal').textContent = total;
+            document.getElementById('formQty').value = currentQty;
+            document.getElementById('formTotal').value = total;
+        }
+
+        function changeQty(delta) {
+            const next = currentQty + delta;
+            if (next >= 1 && next <= 7) { currentQty = next; updateTotals(); }
+        }
+
+        function openOrderModal() {
+            const modal = document.getElementById('orderModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updateTotals();
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('orderModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectImage(index, caption) {
+            document.getElementById('mainProductImg').src = gallerySources[index];
+            document.getElementById('galleryCaption').textContent = caption;
+            document.querySelectorAll('.thumb-btn').forEach((btn, idx) => {
+                btn.classList.toggle('border-2', idx === index);
+                btn.classList.toggle('border-gold', idx === index);
+                btn.classList.toggle('border', idx !== index);
+                btn.classList.toggle('border-white/10', idx !== index);
+            });
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const errBox = document.getElementById('formError');
+            const submitBtn = document.getElementById('submitOrderBtn');
+
+            if (!name || !phone || !address) {
+                errBox.classList.remove('hidden');
+                return;
+            }
+            errBox.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'שולח הזמנה...';
+
+            try {
+                const response = await fetch(this.action, {
+                    method: 'POST',
+                    body: new FormData(this),
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (response.ok) {
+                    document.getElementById('paymentStep').classList.remove('hidden');
+                    submitBtn.classList.add('hidden');
+                } else {
+                    throw new Error('Formspree error');
+                }
+            } catch (_) {
+                errBox.textContent = 'שגיאה בשליחת ההזמנה. נסה שוב.';
+                errBox.classList.remove('hidden');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'שלח פרטים והמשך לתשלום';
+            }
+        });
+    </script>
+</body>
+</html>
